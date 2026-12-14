@@ -191,7 +191,7 @@ tres tamaños de enteros comunes.
   \begin{tabular}{l l l l}
     Directiva & Tamaño & Rango (con signo) & Rango (sin signo) \\
     \hline \hline
-    \texttt{BYTE}  & 8 bits  & $-128$ a $128$ & $0$ a $255$ \\ \hline
+    \texttt{BYTE}  & 8 bits  & $-128$ a $127$ & $0$ a $255$ \\ \hline
     \texttt{WORD}  & 16 bits & $-32{,}768$ a $32{,}767$ & $0$ a $65{,}535$ \\ \hline
     \texttt{DWORD} & 32 bits & $-2{,}147{,}483{,}648$ a $2{,}147{,}483{,}647$ &
       $0$ a $4{,}294{,}967{,}295$ \\
@@ -248,7 +248,7 @@ precisión que describimos en la tabla de la figura \ref{tabla-flotantes} tiene
 un tipo de dato que soporta MASM: \texttt{REAL4} corresponde a un real de 4
 bytes (32 bits, precisión simple); \texttt{REAL8} a uno de precisión doble y
 \texttt{REAL10} a uno de precisión extendida. En este proyecto, usamos
-\texttt{REAL8} para todos los valroes de punto flotante que almacenamos en
+\texttt{REAL8} para todos los valores de punto flotante que almacenamos en
 memoria y toda la aritmética se realiza en precisión extendida de 80 bits sobre
 el stack del FPU.
 
@@ -261,10 +261,11 @@ representa por la siguiente suma:
   (1 \times 10^{-1}) + (5 \times 10^{-2}) + (4 \times 10^{-3})
 \end{equation*}
 Todos los dígitos a la izquierda del punto decimal tienen exponentes positivos
-y los de la derecha tienen exponentes negativos. Los números binarios de punto flotante usan el mismo concepto. Por ejemplo, el valor binario 11.1011 es
+y los de la derecha tienen exponentes negativos. Los números binarios de punto
+flotante usan el mismo concepto. Por ejemplo, el valor binario 11.1011 es
 \begin{equation*}
   11.1011 = (1 \times 2^{1}) + (1 \times 2^{0}) + (1 \times 2^{-1}) +
-  (0 \times 10^{-2}) + (1 \times 10^{-3}) + (1 \times 2^{-4}).
+  (0 \times 2^{-2}) + (1 \times 2^{-3}) + (1 \times 2^{-4}).
 \end{equation*}
 
 Es imposible representar a todos los números reales con un número finito de
